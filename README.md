@@ -161,13 +161,13 @@ O status “conectada” da interface e o status “salvo” da regra não confi
 Requer .NET SDK 8. Compile toda a solução para disponibilizar também o executável do serviço:
 
 ```powershell
-dotnet build "C:\Codes\netlane\NetLane.sln" -c Release
+dotnet build "E:\Codes\hobby\netlane\NetLane.sln" -c Release
 ```
 
 Abra a interface sem elevação:
 
 ```powershell
-& "C:\Codes\netlane\src\NetLane.UI\bin\Release\net8.0-windows\NetLane.UI.exe"
+& "E:\Codes\hobby\netlane\src\NetLane.UI\bin\Release\net8.0-windows\NetLane.UI.exe"
 ```
 
 Em **Diagnóstico → Controle do serviço**, use **Iniciar serviço** e aprove o UAC. Se necessário, marque antes a autorização explícita de `routepolicies` temporário. Ela começa desmarcada; sem autorização e com as opções desativadas, o início é recusado. **Parar** aguarda a limpeza; **Reiniciar** só prossegue após confirmá-la. Fechar a janela encerra a sessão que ela iniciou. Consulte os [limites e a recuperação](docs/controle-servico.md).
@@ -175,7 +175,7 @@ Em **Diagnóstico → Controle do serviço**, use **Iniciar serviço** e aprove 
 Alternativamente, o serviço pode rodar em outro PowerShell, como administrador. Nesse modo externo ele **não habilita** opções globais e não é controlado pelos botões do painel; consulte os [pré-requisitos do Windows](docs/roteamento-nativo.md#pré-requisito-global-do-windows):
 
 ```powershell
-dotnet run --project "C:\Codes\netlane\src\NetLane.Service"
+dotnet run --project "E:\Codes\hobby\netlane\src\NetLane.Service"
 ```
 
 Reinicie o serviço após atualizar o código. Alterações de regras salvas pela UI são lidas no próximo ciclo do serviço, de 10 segundos por padrão.
@@ -199,8 +199,8 @@ Em **Conexões**, pesquise por aplicativo, PID ou interface e compare **Regra co
 ## Verificar
 
 ```powershell
-dotnet build "C:\Codes\netlane\NetLane.sln" --configuration Release
-dotnet test "C:\Codes\netlane\NetLane.sln" --configuration Release --no-build
+dotnet build "E:\Codes\hobby\netlane\NetLane.sln" --configuration Release
+dotnet test "E:\Codes\hobby\netlane\NetLane.sln" --configuration Release --no-build
 ```
 
 Os testes automatizados usam arquivos temporários e sessões WFP simuladas, incluindo rollback/ABI/heartbeat. O processo auxiliar `NetLane.ControlProbe` exercita o canal de controle sem motor WFP, `netsh` ou elevação. `WindowsCounters` lê os contadores reais; `WindowsConnections` consulta conexões e identidades de processos em modo somente leitura. Nenhum teste de `dotnet test` instala políticas ou altera a conectividade. A prova opt-in `--verify-routing` aplica políticas temporárias somente ao próprio executável da PoC e exige elevação; não se confunde com a antiga consulta `--check-public-ip`, que usa bind manual no curl.
