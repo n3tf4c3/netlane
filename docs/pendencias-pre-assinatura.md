@@ -155,14 +155,14 @@ logon real e UI instalada.
 
 ## Casos interativos na VM — 2026-10-11
 
-Executados pelo usuário via RDP na sessão do `pepg` (administrador), com conferência por
+Executados pelo usuário via RDP na sessão do usuário local (administrador), com conferência por
 SSH a cada passo. Mesmo pacote 0.3.5 (`020EE3A9…B281`).
 
 | Caso | Resultado |
 | --- | --- |
 | Cancelamento na página inicial | saída **1** (cancelamento NSIS), duas vezes; programa, registro, atalho, perfil e autorun inalterados |
 | Instalação pelo assistente | saída 0; 756 arquivos conferidos por hash; atalho presente |
-| Abertura pelo menu Iniciar | sem UAC; processo como `pepg`, sessão interativa; vai para a bandeja; nenhum serviço iniciado |
+| Abertura pelo menu Iniciar | sem UAC; processo como usuário local, sessão interativa; vai para a bandeja; nenhum serviço iniciado |
 | Instalador com a UI aberta | recusa com **7** (arquivo em uso), não 2 — ver ressalva; estado e processo preservados |
 | Desinstalador com a UI aberta | recusa (o lançador retorna 0; estado intacto confirma); processo não encerrado |
 | Autorun marcado pela UI | entrada exata `"C:\Program Files\NetLane\NetLane.UI.exe" --startup`; outras entradas intactas |
@@ -205,13 +205,13 @@ SHA-256 `6835D5BC43F097D40FB83C2A5B20F531CAC71AE150B6D36D8FAF22D11D5E083E`, revi
 estático passou: 757 arquivos, **10 assinaturas válidas com timestamp Certum** e ícone do
 `NetLane.UI.exe` igual ao logo novo, sem diferença de pixels.
 
-QA na VM `DESKTOP-DC6M247`, com evidências em `artifacts/dotnet-qa-036-20261012`:
+QA na VM `<VM-WINDOWS>`, com evidências em `artifacts/dotnet-qa-036-20261012`:
 
 | Rodada | Resultado |
 | --- | --- |
 | `test-installer-lab.ps1` (anterior 0.3.5) | instalação limpa 0.3.5, upgrade para 0.3.6 com fixtures, downgrade recusado com **6** e remoção preservando fixtures/autorun alheio. Os nomes dos casos no recibo são fixos no roteiro ("0.3.4/0.3.5"); os pacotes executados são os do plano |
 | `test-installer-lab-matrix.ps1` (anterior 0.3.4) | os mesmos 14 casos da 0.3.5 aprovados, inclusive falha de cópia 0.3.4 → 0.3.6 com reparo; rede igual |
-| Interativo (RDP, `pepg`) | instalação 0; ícone novo na janela, barra e bandeja; instalador com a UI aberta recusa com **2** e a mensagem "Feche o NetLane…"; remoção por Configurações limpa; rede igual |
+| Interativo (RDP, usuário local) | instalação 0; ícone novo na janela, barra e bandeja; instalador com a UI aberta recusa com **2** e a mensagem "Feche o NetLane…"; remoção por Configurações limpa; rede igual |
 
 O PowerShell da rodada interativa já estava elevado, então o UAC não apareceu. O editor
 verificado foi conferido pela assinatura no host, não pela tela do UAC. Fixtures do roteiro

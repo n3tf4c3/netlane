@@ -36,12 +36,12 @@ Leitura real das interfaces foi exercitada; métricas de desenvolvimento conferi
 
 ## Troca real exercitada pelo usuário — 2026-09-30
 
-O usuário informou **“funcionou”** e forneceu captura de dois `tracert -d 8.8.8.8`: ambos chegaram ao destino. Um passou por **192.168.15.1** no primeiro salto, o outro por **192.168.0.1**. A captura demonstra caminhos diferentes; a ordem das operações e os cliques de UAC não foram observados diretamente.
+O usuário informou **“funcionou”** e forneceu captura de dois `tracert -d 8.8.8.8`: ambos chegaram ao destino. Um passou por **198.51.100.1** no primeiro salto, o outro por **203.0.113.1**. A captura demonstra caminhos diferentes; a ordem das operações e os cliques de UAC não foram observados diretamente.
 
 Leitura somente do estado às **18:49 (America/Cuiaba)** confirmou:
 
-- **Ethernet:** gateway 192.168.15.1, métrica de rota 0 e de interface **55**, modo manual.
-- **Wi-Fi:** gateway 192.168.0.1, métrica de rota 0 e de interface **5**, modo manual; prioridade padrão atual na Wi-Fi.
+- **Ethernet:** gateway 198.51.100.1, métrica de rota 0 e de interface **55**, modo manual.
+- **Wi-Fi:** gateway 203.0.113.1, métrica de rota 0 e de interface **5**, modo manual; prioridade padrão atual na Wi-Fi.
 - **Nenhum processo NetLane aberto:** a prioridade permanece aplicada com o programa fechado; isso não comprova um ciclo de reboot.
 - **Registro de recuperação:** `default-connection.json` contém os valores originais automáticos **Wi-Fi 35 / Ethernet 25** e os valores aplicados **5/55**, sem operação pendente (`Previous=[]`). Registro e backup presentes no perfil.
 - **Preservação:** hashes das regras principal/backup e bindings IPv6 iguais aos do recibo de instalação. Defender Normal, antivírus/proteção em tempo real/monitoramento de comportamento ativos.
