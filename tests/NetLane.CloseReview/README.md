@@ -5,7 +5,7 @@ Host opt-in para conferir os diálogos nativos da janela WPF já compilada, com 
 O projeto não faz parte da solução ou da suíte automática. Exige o caminho de uma compilação existente e copia suas três DLLs para o diretório do ensaio:
 
 ```powershell
-dotnet build tests\NetLane.CloseReview -c Release --artifacts-path artifacts/ui-close-review-20260910 -p:NetLaneReviewBuild=C:\Codes\netlane\artifacts\ui-validation-20260910\bin\NetLane.UI\release
+dotnet build tests\NetLane.CloseReview -c Release --artifacts-path artifacts/ui-close-review-20260910 -p:NetLaneReviewBuild=$PWD\artifacts\ui-validation-20260910\bin\NetLane.UI\release
 ```
 
 O executável resultante aceita somente `--check` (instancia e confere a janela em memória, sem exibi-la) ou `--review` (abre a janela para operação manual). Cada execução cria uma pasta própria em `review-runs` junto ao executável, com regras sintéticas, estado sintético e `review.json`. Nenhum arquivo de execução anterior é apagado.

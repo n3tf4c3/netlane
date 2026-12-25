@@ -88,7 +88,7 @@ Somente avancar para Fase 1 quando:
 
 ### Resultado de validacao (2026-09-05)
 
-- Sessao administrador (comando: `dotnet run --project "C:\Codes\netlane\poc\NetLane.NetworkPoC" -- --wfp --target-wifi explorer.exe --target-ethernet steam.exe --check-public-ip`):
+- Sessao administrador (comando: `dotnet run --project ".\poc\NetLane.NetworkPoC" -- --wfp --target-wifi explorer.exe --target-ethernet steam.exe --check-public-ip`):
   - Modo ativo: `wfp (kernel)`.
   - Roteamento aplicado: `Sim (intencional)`.
   - Regras preparadas:

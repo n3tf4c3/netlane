@@ -6,9 +6,8 @@ não é usada como autorização para instalar Rust, iniciar agente ou alterar r
 
 ## Alvo e acesso
 
-`vmrun list` confirmou a VM `Win11 - Work` em execução em
-`C:\VMs\Win11 - Work\Win11 - Work.vmx`. O MAC configurado é
-`00:0c:29:2f:4a:d0`; Windows 11 x64 é o sistema declarado na configuração,
+`vmrun list` confirmou a VM de laboratório em execução.
+O MAC configurado confere com o esperado; Windows 11 x64 é o sistema declarado na configuração,
 ainda sem conferência no convidado. `listSnapshots` recusou a consulta com
 `A password is required for this operation`. Nenhuma senha de login foi
 reutilizada, nenhum snapshot foi criado e nenhum arquivo foi transferido.
@@ -24,7 +23,10 @@ do Windows convidado.
 ```powershell
 .\scripts\prepare-rust-installer-lab.ps1 `
   -BuildDirectory '.\artifacts\rust-installer-AAAAmmdd-HHMMSS' `
-  -SevenZipPath 'C:\Program Files\7-Zip\7z.exe'
+  -SevenZipPath 'C:\Program Files\7-Zip\7z.exe' `
+  -VmDisplayName '<nome da VM>' `
+  -VmPath '<caminho do .vmx>' `
+  -ExpectedMac '<MAC da VM>'
 ```
 
 A preparação reconfere a extração estática e cria uma pasta nova sob `artifacts`,

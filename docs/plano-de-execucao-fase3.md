@@ -100,7 +100,7 @@ Os testes de comportamento usam arquivos descartáveis e adaptadores/motor simul
 Render opcional durante o teste WPF:
 
 ```powershell
-$env:NETLANE_TEST_RENDER_PATH = 'C:\Codes\netlane\artifacts\tests\policy-editor.png'
+$env:NETLANE_TEST_RENDER_PATH = "$PWD\artifacts\tests\policy-editor.png"
 dotnet test tests\NetLane.Tests --filter FullyQualifiedName~MainWindowTests
 ```
 

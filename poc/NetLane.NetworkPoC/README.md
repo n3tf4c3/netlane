@@ -9,7 +9,7 @@ Consulte primeiro [pré-requisitos, ativação temporária e reversão](../../do
 Em PowerShell administrativo, com routepolicies habilitado para IPv4/IPv6:
 
 ```powershell
-dotnet run --project "C:\Codes\netlane\poc\NetLane.NetworkPoC" --configuration Release -- --verify-routing
+dotnet run --project ".\poc\NetLane.NetworkPoC" --configuration Release -- --verify-routing
 ```
 
 - Alvo exclusivo: o próprio NetLane.NetworkPoC.exe, sem editar netlane-rules.json.

@@ -25,7 +25,7 @@ A [fonte oficial da documentação da Microsoft](https://github.com/MicrosoftDoc
 Diagnóstico somente leitura, sem iniciar o serviço:
 
 ```powershell
-dotnet run --project "C:\Codes\netlane\src\NetLane.Service" --configuration Release -- --check-routing
+dotnet run --project ".\src\NetLane.Service" --configuration Release -- --check-routing
 ```
 
 Retorno `0`: pré-requisitos disponíveis (não comprova roteamento). Retorno `2`: API, privilégio ou opção do Windows ausente/não verificável. A leitura de `netsh` reconhece os rótulos em português/inglês; outro idioma fica não verificável, nunca presumido habilitado.
@@ -44,7 +44,7 @@ Verifique o sucesso das duas chamadas. `store=active` não grava essa mudança p
 Encerre instâncias antigas do NetLane antes de recompilar. Com os pré-requisitos disponíveis, no terminal administrativo:
 
 ```powershell
-dotnet run --project "C:\Codes\netlane\poc\NetLane.NetworkPoC" --configuration Release -- --verify-routing
+dotnet run --project ".\poc\NetLane.NetworkPoC" --configuration Release -- --verify-routing
 ```
 
 O teste exige exatamente uma Wi-Fi e uma Ethernet conectadas com gateway. Se houver mais de uma candidata, informe os GUIDs com `--wifi-interface "GUID" --ethernet-interface "GUID"`.
@@ -84,13 +84,13 @@ Mitigação possível, se a divergência de CDN incomodar: configurar nas duas p
 2. Inicie o serviço no terminal administrativo e mantenha-o aberto:
 
    ```powershell
-   dotnet run --project "C:\Codes\netlane\src\NetLane.Service" --configuration Release
+   dotnet run --project ".\src\NetLane.Service" --configuration Release
    ```
 
 3. Abra a UI em outro terminal (não precisa de elevação):
 
    ```powershell
-   dotnet run --project "C:\Codes\netlane\src\NetLane.UI" --configuration Release
+   dotnet run --project ".\src\NetLane.UI" --configuration Release
    ```
 
 4. Confirme o Steam na Wi-Fi e salve. A caixa **Incluir steamwebhelper.exe** cobre o auxiliar conhecido encontrado na pasta do Steam. Não inclui jogos ou filhos arbitrários. Uma regra explícita do auxiliar, inclusive Automático/desabilitada, prevalece sobre a herança.

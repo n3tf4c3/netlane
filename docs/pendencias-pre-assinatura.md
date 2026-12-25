@@ -72,9 +72,9 @@ Evidências preservadas em `artifacts/sandbox-qa-20261008/`: `output/result.json
 
 Não reabrir esta configuração para repetir a execução bloqueada. Os quatro casos e os demais cenários da matriz continuam pendentes; um futuro resultado positivo desses quatro casos ainda não fechará o QA completo.
 
-## Alvo de laboratório informado — 192.168.184.128
+## Alvo de laboratório informado
 
-O usuário autorizou os mesmos quatro casos na VM `192.168.184.128`. O IP foi associado à VM local **Win11 - Work**, `C:\VMs\Win11 - Work\Win11 - Work.vmx`, pelo MAC coincidente `00:0c:29:2f:4a:d0`. RDP respondeu; SSH, WinRM e SMB não responderam nas portas habituais. Isso comprova disponibilidade de acesso, não a versão efetiva do Windows, privilégio administrativo ou compatibilidade com o instalador.
+O usuário autorizou os mesmos quatro casos na VM de laboratório. O IP foi associado à VM local pelo MAC coincidente. RDP respondeu; SSH, WinRM e SMB não responderam nas portas habituais. Isso comprova disponibilidade de acesso, não a versão efetiva do Windows, privilégio administrativo ou compatibilidade com o instalador.
 
 O `vmrun` local reconhece a VM em execução, mas recusou abrir seu estado com **“A password is required for this operation”**. A senha de criptografia exigida pelo VMware não foi informada; a senha de login do Windows não foi reutilizada por inferência. Não houve autenticação no convidado, transferência de arquivos, criação de snapshot ou execução de instaladores. Registro em `artifacts/vm-qa-20261008-184128/access-review.json`; nenhum recibo ou roteiro contém senha.
 
@@ -92,8 +92,8 @@ Os ciclos históricos de perda/retorno da Wi-Fi, suspensão/retomada, QUIC/IPv4 
 
 ## Rodada na VM de laboratório — 2026-10-11
 
-Alvo `Win11 - Work` (`DESKTOP-DC6M247`, VMware, UUID `3F1D4D56-…-12D6082F4AD0`,
-IPv4 `192.168.184.128`), Smart App Control desligado, snapshot de retorno `PC-OK`;
+Alvo: VM de laboratório (VMware; nome, UUID e IP
+fora do repositório), Smart App Control desligado, snapshot de retorno `PC-OK`;
 acesso por OpenSSH com chave dedicada e sessão administrativa. Os pacotes 0.3.4
 (`4468E105…604B`) e 0.3.5 (`020EE3A9…B281`) e os manifestos foram conferidos por
 hash no host e no convidado. Não houve logon real, abertura de UI/serviço, teste
@@ -117,7 +117,7 @@ desenho, as fixtures preservadas em `C:\Program Files\NetLane` e no perfil.
 
 ## Matriz sem interface na VM — 2026-10-11
 
-Mesmo alvo (`DESKTOP-DC6M247`), agora pela conta administrativa `termiax` via OpenSSH.
+Mesmo alvo, agora por uma conta administrativa via OpenSSH.
 Por decisão do usuário, em vez de reverter ao `PC-OK` foram apagadas apenas as
 fixtures da rodada anterior (hashes em `C:\NetLaneDotnetQa\cleanup-20261011\removed-fixtures.json`
 no convidado). Roteiro novo `scripts/test-installer-lab-matrix.ps1`, com os mesmos
