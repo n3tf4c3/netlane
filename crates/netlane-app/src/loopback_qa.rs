@@ -262,13 +262,13 @@ mod tests {
     fn qa_never_activates_with_demo_and_requires_explicit_target_profile_and_duration() {
         let args: Vec<String> = [
             "--loopback-qa",
-            "C:\\Codes\\netlane\\artifacts\\unused-qa",
+            "C:\\netlane\\artifacts\\unused-qa",
             "--qa-target",
             "OTHER-PC",
             "--qa-seconds",
             "1200",
             "--profile",
-            "C:\\Codes\\netlane\\artifacts\\unused-qa\\profile",
+            "C:\\netlane\\artifacts\\unused-qa\\profile",
         ]
         .into_iter()
         .map(String::from)

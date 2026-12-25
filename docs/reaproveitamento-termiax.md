@@ -1,6 +1,6 @@
 # Reaproveitamento do termIAX no diagnóstico NetLane
 
-Referência consultada em 10/10/2026: checkout `C:\Codes\termiax`, HEAD
+Referência consultada em 10/10/2026: checkout `termiax`, HEAD
 `2f91ac5aa7b38e1408a446af27df0bf4fa379883` mais o conteúdo local observado.
 O checkout foi usado somente para leitura. O usuário solicitou reaproveitamento
 da própria ferramenta. O código original é proprietário:

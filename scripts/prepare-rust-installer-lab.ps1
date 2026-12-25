@@ -2,6 +2,10 @@
 param(
     [Parameter(Mandatory=$true)][string]$BuildDirectory,
     [Parameter(Mandatory=$true)][string]$SevenZipPath,
+    # Identidade da VM de laboratorio: informada na hora, nunca gravada no repositorio.
+    [Parameter(Mandatory=$true)][string]$VmDisplayName,
+    [Parameter(Mandatory=$true)][string]$VmPath,
+    [Parameter(Mandatory=$true)][ValidatePattern('^([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$')][string]$ExpectedMac,
     [string]$OutputDirectory=('artifacts/rust-installer-lab-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
 )
 # Static validation and local bundle only. Never connects to a guest or executes setup.
@@ -30,7 +34,7 @@ Write-PackageJson (Join-Path $output 'input/static-verification.json') $verifica
 $plan = [ordered]@{
     Schema=1; Product='NetLaneRustPreview'; HostComputer=$env:COMPUTERNAME
     Target=[ordered]@{
-        VmDisplayName='Win11 - Work'; VmPath='C:\VMs\Win11 - Work\Win11 - Work.vmx'; ExpectedMac='00:0c:29:2f:4a:d0'
+        VmDisplayName=$VmDisplayName; VmPath=$VmPath; ExpectedMac=$ExpectedMac
         Computer=$null; UserSid=$null; Uuid=$null; LabRoot=$null
         Snapshot=[ordered]@{Name=$null;Verified=$false;RecordPath=$null;RecordSha256=$null}
     }

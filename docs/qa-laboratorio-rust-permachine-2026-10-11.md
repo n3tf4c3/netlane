@@ -1,7 +1,7 @@
 # QA Rust na VM de laboratório — instalador por máquina — 2026-10-11
 
 Rodada autorizada do instalador Rust por máquina (`%ProgramFiles%\NetLane Rust`,
-achado 1 da auditoria de 2026-10-11) na VM `Win11 - Work`, depois que o
+achado 1 da auditoria de 2026-10-11) na VM de laboratório, depois que o
 [Sandbox bloqueou o pacote sem assinatura](qa-sandbox-rust-permachine-2026-10-11.md).
 **Resultado: todos os casos planejados aprovados.** Nenhuma proteção foi alterada,
 nenhum agente/sessão WFP foi iniciado e não houve teste de rede.
@@ -11,13 +11,13 @@ nenhum agente/sessão WFP foi iniciado e não houve teste de rede.
 - Instalador sem assinatura `NetLane-Rust-0.4.0-preview-win-x64-setup.exe`,
   SHA-256 `01228A38D1F6917D2E1821197212B46BB76CF342139399D01A81E28D54A48B69`
   (commit `a5d6a98`), o mesmo bloqueado no Sandbox.
-- VM `DESKTOP-DC6M247`, VMware, MAC `00:0C:29:2F:4A:D0`, UUID
-  `3F1D4D56-D0E2-DD67-F0F1-12D6082F4AD0`, Windows 11 Pro 26300, fora de domínio;
+- VM de laboratório, VMware (nome, MAC e UUID fora do repositório),
+  Windows 11 Pro 26300, fora de domínio;
   Smart App Control desligado (`VerifiedAndReputablePolicyState=0`).
 - Snapshot de retorno `PC-OK` (criado 2026-10-11 11:51 UTC, anterior ao SSH),
   conferido no `.vmsd` e confirmado pelo usuário.
 - Acesso por OpenSSH com chave dedicada `netlane-lab-qa`, habilitado pelo
-  usuário na VM; regra de firewall restrita ao host `192.168.184.1`. Sessão SSH
+  usuário na VM; regra de firewall restrita ao host. Sessão SSH
   com token administrativo. Insumos copiados e conferidos por hash em
   `C:\NetLaneRustQaInput`; recibos em `C:\NetLaneRustQaOutput`.
 - Rodada `64ba3354-2b2e-44dd-afda-885d55752aa1`; plano final v5.

@@ -7,13 +7,13 @@ O alvo deste ensaio é `C:\Program Files\Microsoft OneDrive\OneDrive.exe`, na Wi
 Compile o serviço sem elevação:
 
 ```powershell
-dotnet build "C:\Codes\netlane\src\NetLane.Service\NetLane.Service.csproj" --configuration Release
+dotnet build ".\src\NetLane.Service\NetLane.Service.csproj" --configuration Release
 ```
 
 Confira o alvo, a interface, as conexões atuais e as opções do Windows sem alterar a rede:
 
 ```powershell
-& "C:\Codes\netlane\scripts\test-onedrive-wifi.ps1" -CheckOnly
+& ".\scripts\test-onedrive-wifi.ps1" -CheckOnly
 ```
 
 ## Manter ativo durante a sincronização
@@ -25,13 +25,13 @@ O procedimento a seguir é uma alternativa pelo terminal, com coleta de evidênc
 Em um PowerShell **como Administrador**:
 
 ```powershell
-& "C:\Codes\netlane\scripts\test-onedrive-wifi.ps1" -UntilStopped
+& ".\scripts\test-onedrive-wifi.ps1" -UntilStopped
 ```
 
 Esse modo não tem horário de encerramento. O serviço continua até a solicitação de parada ou uma falha detectada. Para encerrar e restaurar as opções globais, execute em outro PowerShell; este comando não exige elevação:
 
 ```powershell
-& "C:\Codes\netlane\scripts\test-onedrive-wifi.ps1" -Stop
+& ".\scripts\test-onedrive-wifi.ps1" -Stop
 ```
 
 O comando apenas cria uma solicitação de parada na pasta da sessão. O controlador administrativo encerra o serviço que iniciou, restaura as opções que habilitou e publica o resultado. Aguarde `State: Finished` em `artifacts/onedrive-wifi/active-session.json`. Isso não instala um serviço com inicialização automática nem persiste opções globais após reiniciar o Windows.
@@ -41,7 +41,7 @@ O comando apenas cria uma solicitação de parada na pasta da sessão. O control
 Em um PowerShell **como Administrador**, execute uma única linha:
 
 ```powershell
-& "C:\Codes\netlane\scripts\test-onedrive-wifi.ps1"
+& ".\scripts\test-onedrive-wifi.ps1"
 ```
 
 O ensaio dura 180 segundos. Use `-DurationSeconds 300` para cinco minutos; o limite é 900 segundos. O script recusa a execução se outro `NetLane.Service` estiver ativo.

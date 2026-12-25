@@ -1,6 +1,6 @@
 # Ledger de achados de auditoria
 
-Registro durável da numeração e do status dos achados de auditoria técnica. Os relatórios completos ficam fora do Git (`C:\Codes\relatorios\netlane\`). O próximo número é `max(maior # abaixo, maior "achado N" no git log) + 1`; a numeração nunca reinicia.
+Registro durável da numeração e do status dos achados de auditoria técnica. Os relatórios completos ficam fora do Git (`relatorios\netlane\`). O próximo número é `max(maior # abaixo, maior "achado N" no git log) + 1`; a numeração nunca reinicia.
 
 Status: `ABERTO`, `PARCIAL`, `RESOLVIDO`, `REVISAR`, `ABERTO (aceito)`, `ADIADO`, `DOCUMENTADO`, `FALSO POSITIVO (justificado)`.
 
@@ -31,7 +31,7 @@ Resolução 2026-10-23, a partir de HEAD `81cb11f`: #11 e #12 resolvidos (QA vis
 
 ## Rodada transversal 2026-10-30 — 200000
 
-HEAD auditado: `b72249bfc60f1878dab725d5755e718ce4ff755f`. Relatório externo: `C:\Codes\relatorios\netlane\auditoria-2026-10-30-200000.md`. Evidências: `C:\Codes\relatorios\netlane\evidencias-2026-10-30-200000.json`.
+HEAD auditado: `b72249bfc60f1878dab725d5755e718ce4ff755f`. Relatório externo: `relatorios\netlane\auditoria-2026-10-30-200000.md`. Evidências: `relatorios\netlane\evidencias-2026-10-30-200000.json`.
 
 Auditoria estática e validações selecionadas; sem correção de código, commit, push ou deploy. Falta de prova operacional não foi convertida em vulnerabilidade presumida.
 
@@ -43,7 +43,7 @@ Reverificações e decisões históricas: #11 — Justificativa vigente preserva
 
 ## Rodada 2026-11-06
 
-HEAD `43449663607872dacea1019f47392e9e45cbd324`. Relatório completo: `C:\Codes\relatorios\netlane\auditoria-2026-11-06.md`. Código preservado; somente este ledger atualizado. Pendência preexistente preservada por hash.
+HEAD `43449663607872dacea1019f47392e9e45cbd324`. Relatório completo: `relatorios\netlane\auditoria-2026-11-06.md`. Código preservado; somente este ledger atualizado. Pendência preexistente preservada por hash.
 
 Estado efetivo desta rodada: #2/#3 são **PARCIAIS no conjunto do repositório**, com as correções Rust preservadas e resíduos delimitados à referência/fallback .NET. O registro histórico de resolução Rust acima continua válido; não se afirma regressão do Rust.
 

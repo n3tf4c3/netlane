@@ -1,6 +1,6 @@
 # Pendências — auditorias técnicas
 
-Atualizado em 07/11/2026. Status durável em `docs/auditoria-achados.md`; relatórios completos em `C:\Codes\relatorios\netlane\`.
+Atualizado em 07/11/2026. Status durável em `docs/auditoria-achados.md`; relatórios completos em `relatorios\netlane\`.
 
 ## Resolvido
 
